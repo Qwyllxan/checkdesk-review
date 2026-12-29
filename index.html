@@ -5,7 +5,7 @@ body{max-width:690px;margin:6vh auto;padding:0 6%;font:16px/1.65 system-ui;color
 <label>复核人（用虚构代号即可）<input id="who" placeholder="Reviewer A"></label>
 <label>理由<input id="why" placeholder="原文允许选择其中一种渠道"></label>
 <button id="sign">记录复核</button><p id="message" role="status"></p>
-<script>
+<p><a href="bench.html">打开检索路径对照 →</a></p><script>
 const $=id=>document.getElementById(id)
 function refresh(){
  const r=compare($('claim').value,$('source').value)
