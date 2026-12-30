@@ -1,6 +1,6 @@
 # CheckDesk · 引用核对台
 
-**[打开核对台 →](https://qwyllxan.github.io/checkdesk-review/)**　·　[下载离线版](https://github.com/Qwyllxan/checkdesk-review/archive/refs/heads/main.zip)
+**[打开核对台 →](https://qwyllxan.github.io/checkdesk-review/)**　·　[下载离线版](https://github.com/Qwyllxan/checkdesk-review/archive/refs/heads/main.zip)　·　[产品决策复盘](docs/product-decision.md)
 
 把引文和原文放在一起，逐条核对差异，记录复核结论并导出 CSV。页面内置 12 条虚构样本，也可以新建条目粘贴文本。所有编辑仅保留在本页内存中，刷新或退出前请导出。
 
