@@ -1,22 +1,13 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CheckDesk</title><style>
-body{max-width:690px;margin:6vh auto;padding:0 6%;font:16px/1.65 system-ui;color:#152335;background:#f9fafb}b{color:#3056bd}h1{font-size:30px}input,button,select{padding:11px;font:inherit;border:1px solid #bbc6d5;border-radius:6px;max-width:100%;box-sizing:border-box}label{display:block;margin:15px 0}input{width:100%}button{cursor:pointer;background:#173347;color:white;margin:3px}button:disabled{opacity:.5}output,section{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#e0eef4;border-radius:9px;padding:18px;margin:20px 0}footer{margin-top:40px;color:#566777;font-size:14px}</style><script src="core.js"></script><b>CheckDesk　/　交互样例</b><h1>逐词核对与改判记录</h1><p>对照两段虚构英文条款，找出连接词等差异，记录复核人和理由。</p><label>来信引文<input id="claim" value="Report a leak by phone and email."></label>
-<label>保单原文<input id="source" value="Report a leak by phone or email."></label>
-<output id="diff"></output>
-<label>复核人（用虚构代号即可）<input id="who" placeholder="Reviewer A"></label>
-<label>理由<input id="why" placeholder="原文允许选择其中一种渠道"></label>
-<button id="sign">记录复核</button><p id="message" role="status"></p>
-<p><a href="bench.html">打开检索路径对照 →</a></p><script>
-const $=id=>document.getElementById(id)
-function refresh(){
- const r=compare($('claim').value,$('source').value)
- $('diff').textContent=r.state==='missing'?'材料不足，补充后继续':r.state==='same'?'文字一致':'原文「'+r.changes[0].source+'」 → 引文「'+r.changes[0].claim+'」'
- $('message').textContent=''
- $('sign').disabled=r.state==='missing'
- return r
-}
-document.addEventListener('input',refresh)
-$('sign').onclick=()=>{try{const r=confirmReview(refresh(),$('who').value,$('why').value)
- $('message').textContent='已记录 · '+r.reviewer+' / '+r.reason
-}catch(e){$('message').textContent=e.message}}
-refresh()
-</script><footer>工作台完成引文提取后的核对示例，仅按空白分词，定位首尾之间的差异区间。所有文字都是为示例虚构的，记录只保存在本页内存。</footer></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CheckDesk · 引用核对台</title>
+<link rel="stylesheet" href="desk.css"></head>
+<body><header><strong>CheckDesk</strong><span>引用核对台</span><button id="add">＋ 新建核对</button><button id="export">导出 CSV ↓</button></header>
+<main><aside><div class="pad"><b>核对队列</b><small id="count"></small><progress></progress><select id="filter" aria-label="筛选队列"><option value="all">全部条目</option><option value="open">未签字</option><option value="risk">差异和缺失</option></select></div><nav></nav></aside>
+<section><small id="pos"></small><h1>核对引文与条款</h1><p class="hint">示例数据为虚构条款。可粘贴自己的文本逐词对比，数据只在当前页面处理，刷新前请导出。</p>
+<div class="pair"><label>待核引文<textarea id="quote"></textarea></label><label>条款原文<textarea id="source" placeholder="留空表示未提供原文"></textarea></label></div>
+<article><b id="verdict"></b><div id="diff"></div></article>
+<form><div class="pair"><label>复核结论<select id="result"><option>逐字一致</option><option>引文有改动</option><option>待补充证据</option></select></label><label>复核人<input id="who" maxlength="60" required placeholder="姓名或代号"></label></div>
+<label>复核理由<input id="reason" required placeholder="记录差异、证据或改判原因"></label>
+<div class="bar"><button type="submit">签字并继续 →</button><button id="undo" type="button">撤回签字</button><span role="status"></span></div></form>
+<footer><a href="bench.html">路径对照实验 ↗</a>　<a href="https://github.com/Qwyllxan/checkdesk-review">GitHub ↗</a></footer>
+</section></main>
+<script src="tasks.js"></script><script src="core.js"></script><script src="desk.js"></script></body></html>

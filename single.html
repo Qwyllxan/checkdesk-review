@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CheckDesk</title><style>
+body{max-width:690px;margin:6vh auto;padding:0 6%;font:16px/1.65 system-ui;color:#152335;background:#f9fafb}b{color:#3056bd}h1{font-size:30px}input,button,select{padding:11px;font:inherit;border:1px solid #bbc6d5;border-radius:6px;max-width:100%;box-sizing:border-box}label{display:block;margin:15px 0}input{width:100%}button{cursor:pointer;background:#173347;color:white;margin:3px}button:disabled{opacity:.5}output,section{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#e0eef4;border-radius:9px;padding:18px;margin:20px 0}footer{margin-top:40px;color:#566777;font-size:14px}</style><script src="core.js"></script><b>CheckDesk　/　交互样例</b><h1>逐词核对与改判记录</h1><p>对照两段虚构英文条款，找出连接词等差异，记录复核人和理由。</p><label>来信引文<input id="claim" value="Report a leak by phone and email."></label>
+<label>保单原文<input id="source" value="Report a leak by phone or email."></label>
+<output id="diff"></output>
+<label>复核人（用虚构代号即可）<input id="who" placeholder="Reviewer A"></label>
+<label>理由<input id="why" placeholder="原文允许选择其中一种渠道"></label>
+<button id="sign">记录复核</button><p id="message" role="status"></p>
+<p><a href="bench.html">打开检索路径对照 →</a></p><script>
+const $=id=>document.getElementById(id)
+function refresh(){
+ const r=compare($('claim').value,$('source').value)
+ $('diff').textContent=r.state==='missing'?'材料不足，补充后继续':r.state==='same'?'文字一致':'原文「'+r.changes[0].source+'」 → 引文「'+r.changes[0].claim+'」'
+ $('message').textContent=''
+ $('sign').disabled=r.state==='missing'
+ return r
+}
+document.addEventListener('input',refresh)
+$('sign').onclick=()=>{try{const r=confirmReview(refresh(),$('who').value,$('why').value)
+ $('message').textContent='已记录 · '+r.reviewer+' / '+r.reason
+}catch(e){$('message').textContent=e.message}}
+refresh()
+</script><footer>工作台完成引文提取后的核对示例，仅按空白分词，定位首尾之间的差异区间。所有文字都是为示例虚构的，记录只保存在本页内存。</footer></html>
